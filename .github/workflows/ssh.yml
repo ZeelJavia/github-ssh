@@ -1,0 +1,43 @@
+
+name: SSH Remote Execution
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  ssh-test:
+    name: Connect to EC2
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Execute remote SSH commands
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          key: ${{ secrets.KEY }}
+          port: ${{ secrets.PORT }}
+
+          script: |
+            set -e
+
+            echo "===== SSH CONNECTION SUCCESSFUL ====="
+
+            echo "Current User:"
+            whoami
+
+            echo "Hostname:"
+            hostname
+
+            echo "System Uptime:"
+            uptime
+
+            echo "Disk Usage:"
+            df -h
+
+            echo "Memory Usage:"
+            free -h
+
+            echo "===== COMPLETED ====="
